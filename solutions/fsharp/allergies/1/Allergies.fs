@@ -1,0 +1,40 @@
+module Allergies
+
+
+// TODO: define the Allergen type
+
+type Allergen =
+    | Eggs
+    | Peanuts
+    | Shellfish
+    | Strawberries
+    | Tomatoes
+    | Chocolate
+    | Pollen
+    | Cats
+
+let scoreOf =
+    function
+    | Eggs -> 1
+    | Peanuts -> 2
+    | Shellfish -> 4
+    | Strawberries -> 8
+    | Tomatoes -> 16
+    | Chocolate -> 32
+    | Pollen -> 64
+    | Cats -> 128
+
+let allergicTo (codedAllergies: int) (allergen: Allergen) =
+    let scoreOfAllergen = scoreOf allergen
+    codedAllergies &&& scoreOfAllergen = scoreOfAllergen
+
+let list (codedAllergies: int) =
+    [ Eggs
+      Peanuts
+      Shellfish
+      Strawberries
+      Tomatoes
+      Chocolate
+      Pollen
+      Cats ]
+    |> List.filter (allergicTo codedAllergies)
