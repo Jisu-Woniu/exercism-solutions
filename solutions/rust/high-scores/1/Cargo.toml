@@ -1,0 +1,7 @@
+[dependencies]
+partial_sort = "0.1.2"
+
+[package]
+edition = "2021"
+name = "high-scores"
+version = "4.0.0"
